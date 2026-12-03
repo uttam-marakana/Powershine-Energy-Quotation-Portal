@@ -6,8 +6,8 @@ const PANEL_WATT_OPTIONS = {
     Topcon: [600],
   },
   Waaree: {
-    Bifacial: [530, 540, 545],
-    Topcon: [580, 610, 700, 710],
+    Bifacial: [530, 535, 540, 545],
+    Topcon: [580, 610, 615, 700, 705, 710],
   },
   Adani: {
     Bifacial: [540, 545, 550, 555],
