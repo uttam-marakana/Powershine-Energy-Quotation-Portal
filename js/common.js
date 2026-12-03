@@ -12,17 +12,33 @@ function toggleOther(inputId) {
   let show = false;
 
   radios.forEach((r) => {
-    if (r.checked && r.value === "Other") {
+    if (r.checked && (r.value === "Other" || r.value === "Range")) {
       if (inputId.includes("panelBrand") && r.name === "panelBrand")
-        show = true;
+        show = r.value === "Other";
       if (inputId.includes("invBrand") && r.name === "invBrand") show = true;
-      if (inputId.includes("subsidy") && r.name === "subsidy") show = true;
+      if (inputId === "subsidyOther" && r.name === "subsidy")
+        show = r.value === "Other";
+      if (inputId === "subsidyRange" && r.name === "subsidy")
+        show = r.value === "Range";
     }
   });
 
+  const container =
+    inputId === "subsidyRange" ? input.closest(".subsidy-range-input") : null;
   input.style.display = show ? "block" : "none";
+  (container || input).style.display = show
+    ? container
+      ? "flex"
+      : "block"
+    : "none";
   input.required = show;
   if (!show) input.value = "";
+}
+
+function enforceSubsidyRange(input) {
+  const value = Number(input?.value);
+  if (!Number.isFinite(value)) return;
+  if (value > 98000) input.value = "98000";
 }
 
 function formatINR(num) {

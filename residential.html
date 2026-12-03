@@ -336,6 +336,7 @@
                     onchange="
                       calcResidential();
                       toggleOther('subsidyOther');
+                      toggleOther('subsidyRange');
                     "
                   /><label>₹ 78,000</label>
                 </div>
@@ -347,6 +348,7 @@
                     onchange="
                       calcResidential();
                       toggleOther('subsidyOther');
+                      toggleOther('subsidyRange');
                     "
                   /><label>₹ 62,800</label>
                 </div>
@@ -358,6 +360,7 @@
                     onchange="
                       calcResidential();
                       toggleOther('subsidyOther');
+                      toggleOther('subsidyRange');
                     "
                   /><label>₹ 72,600</label>
                 </div>
@@ -369,8 +372,21 @@
                     onchange="
                       calcResidential();
                       toggleOther('subsidyOther');
+                      toggleOther('subsidyRange');
                     "
                   /><label>Other</label>
+                </div>
+                <div class="radio-item">
+                  <input
+                    type="radio"
+                    name="subsidy"
+                    value="Range"
+                    onchange="
+                      calcResidential();
+                      toggleOther('subsidyOther');
+                      toggleOther('subsidyRange');
+                    "
+                  /><label>Range</label>
                 </div>
               </div>
               <input
@@ -383,6 +399,20 @@
                 placeholder="Enter custom subsidy amount"
                 oninput="calcResidential()"
               />
+              <div class="subsidy-range-input">
+                <input
+                  type="number"
+                  class="form-control other-input"
+                  id="subsidyRange"
+                  min="95000"
+                  max="98000"
+                  step="1"
+                  inputmode="numeric"
+                  placeholder="Enter subsidy (₹95,000–₹98,000)"
+                  oninput="enforceSubsidyRange(this); calcResidential()"
+                />
+                <small class="subsidy-range-note">Note: Subsidy amount approximate per kW.</small>
+              </div>
             </div>
 
             <div class="form-group">

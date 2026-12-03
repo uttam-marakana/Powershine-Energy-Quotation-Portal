@@ -80,10 +80,17 @@ function calcResidential() {
 
   const grand = parseFloat(document.getElementById("grandTotal").value) || 0;
   const subsidyValue = getRadioValue("subsidy");
-  const subsidy =
-    subsidyValue === "Other"
-      ? parseFloat(document.getElementById("subsidyOther").value) || 0
-      : parseFloat(subsidyValue) || 0;
+  let subsidy;
+  if (subsidyValue === "Other") {
+    subsidy = parseFloat(document.getElementById("subsidyOther").value) || 0;
+  } else if (subsidyValue === "Range") {
+    const enteredSubsidy = parseFloat(document.getElementById("subsidyRange").value);
+    subsidy = Number.isFinite(enteredSubsidy)
+      ? Math.min(98000, Math.max(95000, enteredSubsidy))
+      : 0;
+  } else {
+    subsidy = parseFloat(subsidyValue) || 0;
+  }
 
   const discom = Math.max(
     0,

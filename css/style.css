@@ -365,6 +365,17 @@ body {
   display: none;
 }
 
+.subsidy-range-input {
+  display: none;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.subsidy-range-note {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
 .section-title {
   font-size: 1.1rem;
   font-weight: 700;
