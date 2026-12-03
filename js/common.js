@@ -32,13 +32,29 @@ function toggleOther(inputId) {
       : "block"
     : "none";
   input.required = show;
-  if (!show) input.value = "";
+  if (!show) {
+    input.value = "";
+    if (inputId === "subsidyRange") {
+      const warning = document.getElementById("subsidyRangeWarning");
+      if (warning) warning.hidden = true;
+    }
+  }
 }
 
-function enforceSubsidyRange(input) {
+function validateSubsidyRange(input) {
+  const warning = document.getElementById("subsidyRangeWarning");
   const value = Number(input?.value);
-  if (!Number.isFinite(value)) return;
-  if (value > 98000) input.value = "98000";
+  const invalid = input?.value !== "" &&
+    (!Number.isFinite(value) || value < 95000 || value > 98000);
+
+  if (invalid) {
+    input.value = "";
+    if (warning) warning.hidden = false;
+  } else if (warning) {
+    warning.hidden = true;
+  }
+
+  if (typeof calcResidential === "function") calcResidential();
 }
 
 function formatINR(num) {

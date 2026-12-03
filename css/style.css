@@ -376,6 +376,16 @@ body {
   white-space: nowrap;
 }
 
+.subsidy-range-warning {
+  display: block;
+  margin-top: 0.4rem;
+  color: #b42318;
+}
+
+.subsidy-range-warning[hidden] {
+  display: none;
+}
+
 .section-title {
   font-size: 1.1rem;
   font-weight: 700;

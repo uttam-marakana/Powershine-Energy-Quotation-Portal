@@ -409,10 +409,15 @@
                   step="1"
                   inputmode="numeric"
                   placeholder="Enter subsidy (₹95,000–₹98,000)"
-                  oninput="enforceSubsidyRange(this); calcResidential()"
+                  oninput="calcResidential()"
+                  onchange="validateSubsidyRange(this)"
+                  onblur="validateSubsidyRange(this)"
                 />
                 <small class="subsidy-range-note">Note: Subsidy amount approximate per kW.</small>
               </div>
+              <small id="subsidyRangeWarning" class="subsidy-range-warning" role="alert" hidden>
+                Please enter a subsidy amount between ₹95,000 and ₹98,000.
+              </small>
             </div>
 
             <div class="form-group">
