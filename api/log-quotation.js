@@ -96,7 +96,13 @@ function requireChannelPartnerCode(value) {
 
 function formatCreatedAt(date) {
   const iso = date.toISOString();
-  return `${iso.slice(0, 10)} | ${iso.slice(11, 19)}`;
+  const hour24 = date.getUTCHours();
+  const hour12 = hour24 % 12 || 12;
+  const period = hour24 >= 12 ? "PM" : "AM";
+  return `${iso.slice(0, 10)} | ${String(hour12).padStart(2, "0")}:${iso.slice(
+    14,
+    19,
+  )} ${period}`;
 }
 
 function validateQuotation(value) {
