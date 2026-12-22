@@ -118,27 +118,27 @@ function restrictInputToDigits(inputId, maxLength) {
   });
 }
 
-function restrictInputToName(inputId) {
+function restrictInputToName(inputId, maxLength = 20) {
   const input = document.getElementById(inputId);
   if (!input) return;
 
   function validateName() {
     const value = input.value.trim();
-    const hasNumber = /\p{N}/u.test(value);
     const hasLetter = /\p{L}/u.test(value);
+    const hasInvalidCharacter = /[^\p{L} ]/u.test(value);
     input.setCustomValidity(
-      value && (!hasLetter || hasNumber)
-        ? "Enter a name using letters only; numbers are not allowed."
+      value && (!hasLetter || hasInvalidCharacter)
+        ? "Enter a name using letters and spaces only."
         : "",
     );
   }
 
   input.addEventListener("input", () => {
-    input.value = input.value.replace(/\p{N}/gu, "");
+    input.value = input.value.replace(/[^\p{L} ]/gu, "").slice(0, maxLength);
     validateName();
   });
   input.addEventListener("blur", validateName);
-  input.value = input.value.replace(/\p{N}/gu, "");
+  input.value = input.value.replace(/[^\p{L} ]/gu, "").slice(0, maxLength);
   validateName();
 }
 

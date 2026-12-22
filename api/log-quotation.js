@@ -65,11 +65,11 @@ function requireString(value, field, maxLength = MAX_FIELD_LENGTH) {
 }
 
 function requireName(value, field) {
-  const name = requireString(value, field, 100);
-  if (!name || /\p{N}/u.test(name) || !/\p{L}/u.test(name)) {
+  const name = requireString(value, field, 20);
+  if (!name || !/^\p{L}+(?: +\p{L}+)*$/u.test(name)) {
     throw new RequestError(
       400,
-      `${field} must contain letters only; numbers are not allowed.`,
+      `${field} must contain letters and spaces only.`,
     );
   }
   return name;
