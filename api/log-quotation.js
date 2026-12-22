@@ -126,7 +126,7 @@ function validateQuotation(value) {
     throw new RequestError(400, "Invalid quotation date.");
   }
 
-  const customerName = requireString(value.customerName, "customer name");
+  const customerName = requireName(value.customerName, "customer name");
   const customerPhone = requirePhone(
     value.mobile ?? value.contactNo ?? "",
     "customer phone",
