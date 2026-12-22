@@ -236,6 +236,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   restrictInputToDigits("mobile", 10);
   restrictInputToDigits("creatorDisplayMobile", 10);
+  restrictInputToName("creatorDisplayName");
 
   calcResidential();
 

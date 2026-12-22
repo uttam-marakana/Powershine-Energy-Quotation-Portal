@@ -64,6 +64,17 @@ function requireString(value, field, maxLength = MAX_FIELD_LENGTH) {
   return cleanValue;
 }
 
+function requireName(value, field) {
+  const name = requireString(value, field, 100);
+  if (!name || /\p{N}/u.test(name) || !/\p{L}/u.test(name)) {
+    throw new RequestError(
+      400,
+      `${field} must contain letters only; numbers are not allowed.`,
+    );
+  }
+  return name;
+}
+
 function requirePhone(value, field) {
   const phone = requireString(value, field, 10);
   if (!/^\d{10}$/.test(phone)) {
@@ -137,7 +148,7 @@ function validateQuotation(value) {
     requireString(value.customerBusinessName ?? "", "business name"),
     customerPhone,
     requireString(value.city ?? value.customerAddress ?? "", "city"),
-    requireString(value.createdBy ?? "", "quotation creator"),
+    requireName(value.createdBy ?? "", "quotation creator"),
     creatorPhone,
     channelPartnerCode,
     requireString(value.capacity ?? "", "system capacity", 50),

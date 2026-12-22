@@ -118,6 +118,30 @@ function restrictInputToDigits(inputId, maxLength) {
   });
 }
 
+function restrictInputToName(inputId) {
+  const input = document.getElementById(inputId);
+  if (!input) return;
+
+  function validateName() {
+    const value = input.value.trim();
+    const hasNumber = /\p{N}/u.test(value);
+    const hasLetter = /\p{L}/u.test(value);
+    input.setCustomValidity(
+      value && (!hasLetter || hasNumber)
+        ? "Enter a name using letters only; numbers are not allowed."
+        : "",
+    );
+  }
+
+  input.addEventListener("input", () => {
+    input.value = input.value.replace(/\p{N}/gu, "");
+    validateName();
+  });
+  input.addEventListener("blur", validateName);
+  input.value = input.value.replace(/\p{N}/gu, "");
+  validateName();
+}
+
 // Locks the "CP-" prefix in the Channel Partner Code input (residential + commercial).
 function lockChannelPartnerPrefix() {
   const input = document.getElementById("channelPartnerCode");

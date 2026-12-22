@@ -237,6 +237,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   restrictInputToDigits("contactNo", 10);
   restrictInputToDigits("creatorDisplayMobile", 10);
+  restrictInputToName("creatorDisplayName");
 
   document.querySelectorAll('input[name="panelBrand"]').forEach((radio) => {
     radio.addEventListener("change", () => {
