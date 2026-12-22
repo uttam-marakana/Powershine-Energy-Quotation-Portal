@@ -65,7 +65,7 @@ function requireString(value, field, maxLength = MAX_FIELD_LENGTH) {
 }
 
 function requireName(value, field) {
-  const name = requireString(value, field, 20);
+  const name = requireString(value, field, 35);
   if (!name || !/^\p{L}+(?: +\p{L}+)*$/u.test(name)) {
     throw new RequestError(
       400,

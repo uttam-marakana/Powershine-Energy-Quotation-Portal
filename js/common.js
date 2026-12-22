@@ -118,7 +118,7 @@ function restrictInputToDigits(inputId, maxLength) {
   });
 }
 
-function restrictInputToName(inputId, maxLength = 20) {
+function restrictInputToName(inputId, maxLength = 35) {
   const input = document.getElementById(inputId);
   if (!input) return;
 
